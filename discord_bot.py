@@ -10,7 +10,7 @@ load_dotenv()
 TOKEN = os.getenv("DISCORD_BOT_TOKEN")
 
 INITIAL_EXTENSIONS = [
-    "cogs.dummy_cog",
+    "cogs.random_response_cog",
 ]
 
 
