@@ -2,16 +2,7 @@ import discord
 from discord.ext import commands
 
 from database import Database
-
-
-class GameInfo:
-    def __init__(self, name: str, idx: int, owners: list[str]):
-        self.name = name
-        self.idx = idx
-        self.owners = owners
-
-    def is_user_owner(self, user_name: str) -> bool:
-        return user_name in self.owners
+from models import GameInfo
 
 
 class Game(commands.Cog):
@@ -20,8 +11,11 @@ class Game(commands.Cog):
 
     group = discord.SlashCommandGroup("game", "Game commands")
 
+
+
+
     async def get_game_info(
-        self, ctx: commands.Context, idx: int, assert_owner: bool = False
+        ctx: commands.Context, idx: int, assert_owner: bool = False
     ) -> GameInfo | None:
         game_info = Database.get_game_info(idx)
 
@@ -35,6 +29,7 @@ class Game(commands.Cog):
 
         return game_info
 
+ 
 
 def setup(bot: commands.Bot):
     bot.add_cog(Game(bot))

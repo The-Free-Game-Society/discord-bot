@@ -5,7 +5,7 @@ import sqlite3
 import discord
 
 import bot_config
-from cogs.game_cog import GameInfo
+from models import GameInfo
 from utils import Utils
 
 LOG_CHANNEL_ID = bot_config._get_int_env("DATABASE_LOG_CHANNEL_ID", 1577253082599915622)
