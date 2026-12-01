@@ -14,6 +14,7 @@ LOG_CHANNEL_ID = bot_config._get_int_env("DATABASE_LOG_CHANNEL_ID", 157725308259
 class Database:
     bot: discord.Bot | None = None
     GAMES_DB = "dbs/games.db"
+    GAMES_TABLE = "games"
     CONTRIBUTORS_TABLE = "contributors"
     GAME_CONTRIBUTORS_TABLE = "game_contributors"
 
@@ -203,8 +204,8 @@ class Database:
     @staticmethod
     def get_game_info(idx: int) -> GameInfo | None:
         if Utils.is_test_environment():
-            idx  = 1
-        
+            idx = 1
+
         game_info = Database.fetch_one_as_dict(
             Database.GAMES_DB, "games", "id = ?", (idx,)
         )
@@ -212,11 +213,11 @@ class Database:
             return None
 
         owners_str = game_info.get("owners", "")
-        owners_list = [owner.strip() for owner in owners_str.split(",") if owner.strip()]
+        owners_list = [
+            owner.strip() for owner in owners_str.split(",") if owner.strip()
+        ]
 
-        return GameInfo(
-            name=game_info["name"], idx=game_info["id"], owners=owners_list
-        )
+        return GameInfo(name=game_info["name"], idx=game_info["id"], owners=owners_list)
 
 
 def setup_db(db_name, table_schemas):
@@ -270,6 +271,15 @@ def apply_schema_updates(db_path):
 os.makedirs("dbs", exist_ok=True)
 
 
+setup_db(
+    Database.GAMES_DB,
+    [
+        {
+            "name": Database.GAMES_TABLE,
+            "columns": "id INTEGER PRIMARY KEY, name TEXT, repo_name TEXT, channel_id INTEGER, owners TEXT, itch_io_link TEXT, gdd_link TEXT DEFAULT NULL, state INTEGER DEFAULT 0",
+        }
+    ],
+)
 setup_db(
     Database.GAMES_DB,
     [
