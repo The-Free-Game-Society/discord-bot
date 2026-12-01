@@ -6,7 +6,7 @@ import discord
 
 import bot_config
 
-LOG_CHANNEL_ID = bot_config._get_int_env("DATABASE_LOG_CHANNEL_ID")
+LOG_CHANNEL_ID = bot_config._get_int_env("DATABASE_LOG_CHANNEL_ID", 1577253082599915622)
 
 
 class Database:
