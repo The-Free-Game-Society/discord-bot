@@ -3,6 +3,10 @@ from discord.ext import commands
 from discord.ui import InputText, Modal
 
 from database import Database
+from cogs.game_cog import Game
+
+import models
+
 
 CONTRIBUTION_TYPES = [
     "Programmer",
@@ -34,6 +38,44 @@ class Contributors(commands.Cog):
         )
         await ctx.send_modal(modal)
 
+    @group.command(description="Add a contributor to your game from your game channel")
+    async def add(self, ctx: discord.ApplicationContext, member: discord.Member):
+        game_info = await Game.get_game_info(ctx, ctx.channel.id)
+        if not game_info:
+            return
+
+        contributor = Database.fetch_one_as_dict(
+            Database.GAMES_DB,
+            "contributors",
+            "username = ?",
+            (str(member.name),),
+        )
+
+        if not contributor:
+            await ctx.channel.send(
+                f"⚠️ {member.mention} please register as a contributor on our server ( type `/contributors register` in the chat and press return ) so you can be added.\nYou can react with ✅ to this message when you are done.",
+            )
+
+            # not registered — tell owner how to get them registered
+            await ctx.respond(
+                f"{member.display_name} is not registered as a contributor.",
+                ephemeral=True,
+            )
+            return
+        elif contributor["credit_name"].startswith("?"):
+            await ctx.channel.send(
+                f"⚠️ {member.mention} Your contributor profile is still missing information. Update it using the following commands:\n"
+                "- `/contributors updatecreditname`: the name you'd like to be credited under\n"
+                "- `/contributors updateitchiolink`: your itch.io account link\n"
+            )
+
+        # show role dropdown
+        await ctx.respond(
+            f"Select contributors role for **member: {member.display_name}**:",
+            view=ContributionRoleView(game_info, contributor["id"]),
+            ephemeral=True,
+        )
+
 
 class ContributorRegisterModal(Modal):
     def __init__(self, username: str, display_name: str | None):
@@ -42,7 +84,9 @@ class ContributorRegisterModal(Modal):
         self.display_name = display_name
 
         self.credit_name = InputText(
-            label="Credit Name", placeholder="Name to display in the game credits", required=True
+            label="Credit Name",
+            placeholder="Name to display in the game credits",
+            required=True,
         )
         self.itch_io_link = InputText(
             label="itch.io Link",
@@ -132,6 +176,12 @@ class ContributionRoleSelect(discord.ui.Select):
             f"✅ Added contributor **{contributor['display_name']}** with role: **{chosen_role}**",
             # ephemeral=True
         )
+
+
+class ContributionRoleView(discord.ui.View):
+    def __init__(self, game_info: dict, contributor_id: int = -1, timeout=60):
+        super().__init__(timeout=timeout)
+        self.add_item(ContributionRoleSelect(game_info, contributor_id))
 
 
 def setup(bot: commands.Bot):
