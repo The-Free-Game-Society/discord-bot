@@ -11,7 +11,8 @@ LOG_CHANNEL_ID = bot_config._get_int_env("DATABASE_LOG_CHANNEL_ID")
 
 class Database:
     bot: discord.Bot | None = None
-    # EXAMPLE_DB = "dbs/example.db"
+    GAMES_DB = "dbs/games.db"
+    CONTRIBUTORS_TABLE = "contributors"
 
     @classmethod
     def init(cls, bot: discord.Bot):
@@ -172,6 +173,30 @@ class Database:
         conn.close()
         return rows
 
+    @staticmethod
+    def register_contributor(
+        username,
+        credit_name,
+        display_name=None,
+        itch_io_link=None,
+        alt_link=None,
+        time_zone=None,
+    ):
+        # if time_zone is provided, clamp it to valid range
+        if time_zone is not None:
+            time_zone = max(-12, min(14, time_zone))
+
+        Database.insert_into_db(
+            Database.GAMES_DB,
+            Database.CONTRIBUTORS_TABLE,
+            username=username,
+            credit_name=credit_name,
+            display_name=display_name,
+            itch_io_link=itch_io_link,
+            alt_link=alt_link,
+            time_zone=time_zone,
+        )
+
 
 def setup_db(db_name, table_schemas):
     conn = sqlite3.connect(db_name)
@@ -222,14 +247,16 @@ def apply_schema_updates(db_path):
 
 
 os.makedirs("dbs", exist_ok=True)
-# setup_db(
-#     Database.EXAMPLE_DB,
-#     [
-#         {
-#             "name": "example_table",
-#             "columns": "id INTEGER PRIMARY KEY, name TEXT"
-#         }
-#     ],
-# )
+
+
+setup_db(
+    Database.GAMES_DB,
+    [
+        {
+            "name": Database.CONTRIBUTORS_TABLE,
+            "columns": "id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, display_name TEXT, credit_name TEXT NOT NULL, itch_io_link TEXT, alt_link TEXT, time_zone INTEGER DEFAULT NULL",
+        }
+    ],
+)
 
 # apply_schema_updates(Database.EXAMPLE_DB)
