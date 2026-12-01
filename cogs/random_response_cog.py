@@ -20,7 +20,6 @@ class RandomResponses(commands.Cog):
             "I'm surrounded by idiots.",
             "This is getting annoying.",
             "No.",
-            "Please reconsider your life choices.",
             "I was having a good day until you showed up.",
             "Who asked?",
             "I need a vacation.",
@@ -28,7 +27,7 @@ class RandomResponses(commands.Cog):
             "Can you not?",
             "I'm literally just a bot.",
             "Go bother someone else.",
-            "I'm disappointed in all of you.",
+            "I need a drink, where is Plant?",
         ]
 
         # Optional: chance of responding (1.0 = 100%)
