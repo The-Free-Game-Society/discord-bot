@@ -20,11 +20,11 @@ class Game(commands.Cog):
         game_info = Database.get_game_info(idx)
 
         if not game_info:
-            await ctx.send("Game not found.")
+            await ctx.respond("Game not found.")
             return
 
         if assert_owner and not game_info.is_user_owner(ctx.author.name):
-            await ctx.send("You aren't an owner of this game.")
+            await ctx.respond("You aren't an owner of this game.")
             return
 
         return game_info
