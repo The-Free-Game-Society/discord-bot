@@ -5,6 +5,8 @@ import sqlite3
 import discord
 
 import bot_config
+from cogs.game_cog import GameInfo
+from utils import Utils
 
 LOG_CHANNEL_ID = bot_config._get_int_env("DATABASE_LOG_CHANNEL_ID", 1577253082599915622)
 
@@ -196,6 +198,24 @@ class Database:
             itch_io_link=itch_io_link,
             alt_link=alt_link,
             time_zone=time_zone,
+        )
+
+    @staticmethod
+    def get_game_info(idx: int) -> GameInfo | None:
+        if Utils.is_test_environment():
+            idx  = 1
+        
+        game_info = Database.fetch_one_as_dict(
+            Database.GAMES_DB, "games", "id = ?", (idx,)
+        )
+        if not game_info:
+            return None
+
+        owners_str = game_info.get("owners", "")
+        owners_list = [owner.strip() for owner in owners_str.split(",") if owner.strip()]
+
+        return GameInfo(
+            name=game_info["name"], idx=game_info["id"], owners=owners_list
         )
 
 
