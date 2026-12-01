@@ -13,6 +13,7 @@ class Database:
     bot: discord.Bot | None = None
     GAMES_DB = "dbs/games.db"
     CONTRIBUTORS_TABLE = "contributors"
+    GAME_CONTRIBUTORS_TABLE = "game_contributors"
 
     @classmethod
     def init(cls, bot: discord.Bot):
@@ -258,5 +259,15 @@ setup_db(
         }
     ],
 )
+setup_db(
+    Database.GAMES_DB,
+    [
+        {
+            "name": Database.GAME_CONTRIBUTORS_TABLE,
+            "columns": "game_id INTEGER NOT NULL, contributor_id INTEGER NOT NULL, role TEXT NOT NULL, PRIMARY KEY (game_id, contributor_id, role), FOREIGN KEY (game_id) REFERENCES games(id), FOREIGN KEY (contributor_id) REFERENCES contributors(id)",
+        }
+    ],
+)
+
 
 # apply_schema_updates(Database.EXAMPLE_DB)
