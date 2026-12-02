@@ -202,6 +202,17 @@ class Database:
         )
 
     @staticmethod
+    def register_game(name, category_id, owner, drive_link):
+        Database.insert_into_db(
+            Database.GAMES_DB,
+            Database.GAMES_TABLE,
+            name=name,
+            category_id=category_id,
+            owners=owner,
+            drive_link=drive_link,
+        )
+
+    @staticmethod
     def get_game_info(idx: int) -> GameInfo | None:
         if Utils.is_test_environment():
             idx = 1
@@ -218,6 +229,19 @@ class Database:
         ]
 
         return GameInfo(name=game_info["name"], idx=game_info["id"], owners=owners_list)
+
+    @staticmethod
+    def does_game_name_exist(name: str) -> bool:
+        return (
+            Database.fetch_one_as_dict(Database.GAMES_DB, "games", "name = ?", (name,))
+            is not None
+        )
+
+    @staticmethod
+    def get_next_game_id() -> int:
+        result = Database.execute(Database.GAMES_DB, "SELECT MAX(id) FROM games")
+        max_id = result[0][0] if result and result[0][0] is not None else 0
+        return max_id + 1
 
 
 def setup_db(db_name, table_schemas):
@@ -276,7 +300,7 @@ setup_db(
     [
         {
             "name": Database.GAMES_TABLE,
-            "columns": "id INTEGER PRIMARY KEY, name TEXT, repo_name TEXT, channel_id INTEGER, owners TEXT, itch_io_link TEXT, gdd_link TEXT DEFAULT NULL, state INTEGER DEFAULT 0",
+            "columns": "id INTEGER PRIMARY KEY, name TEXT, repo_name TEXT, category_id INTEGER, owners TEXT, drive_link TEXT, itch_io_link TEXT, gdd_link TEXT DEFAULT NULL, state INTEGER DEFAULT 0",
         }
     ],
 )

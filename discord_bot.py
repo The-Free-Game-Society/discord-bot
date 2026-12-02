@@ -12,6 +12,7 @@ TOKEN = os.getenv("DISCORD_BOT_TOKEN")
 INITIAL_EXTENSIONS = [
     "cogs.random_response_cog",
     "cogs.contributors_cog",
+    "cogs.game_cog",
 ]
 
 
