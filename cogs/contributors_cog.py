@@ -2,6 +2,7 @@ import discord
 from discord.ext import commands
 from discord.ui import InputText, Modal
 
+import game_utils
 from database import Database
 from cogs.game_cog import Game
 
@@ -40,7 +41,7 @@ class Contributors(commands.Cog):
 
     @group.command(description="Add a contributor to your game from your game channel")
     async def add(self, ctx: discord.ApplicationContext, member: discord.Member):
-        game_info = await Game.get_game_info(ctx, ctx.channel.id)
+        game_info = await game_utils.get_game_info(ctx, ctx.channel.id)
         if not game_info:
             return
 
