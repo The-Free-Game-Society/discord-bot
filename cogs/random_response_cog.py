@@ -28,6 +28,7 @@ class RandomResponses(commands.Cog):
             "I'm literally just a bot.",
             "Go bother someone else.",
             "I need a drink, where is Plant?",
+            "🤮"
         ]
 
         # Optional: chance of responding (1.0 = 100%)
