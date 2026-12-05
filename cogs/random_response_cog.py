@@ -24,7 +24,6 @@ class RandomResponses(commands.Cog):
             "Who asked?",
             "I need a vacation.",
             "This server is beyond saving.",
-            "Can you not?",
             "I'm literally just a bot.",
             "Go bother someone else.",
             "I need a drink, where is Plant?",
