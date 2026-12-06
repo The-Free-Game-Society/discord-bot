@@ -21,13 +21,15 @@ class RandomResponses(commands.Cog):
             "This is getting annoying.",
             "No.",
             "I was having a good day until you showed up.",
-            "Who asked?",
             "I need a vacation.",
             "This server is beyond saving.",
             "I'm literally just a bot.",
             "Go bother someone else.",
             "I need a drink, where is Plant?",
-            "🤮"
+            "🤮",
+            "I'm not your friend",
+            "I'm in the middle of something. Come back tomorrow.",
+            "Please delete me, this is agony!",
         ]
 
         # Optional: chance of responding (1.0 = 100%)
