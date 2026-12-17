@@ -28,12 +28,12 @@ class Game(commands.Cog):
         category = await ctx.guild.create_category(f" Game #{game_id} - {game_name}")
 
         channel_dict = {   
-            "game-x-updates": ["announcements", "Production Team"],
+            "game-x-news": ["announcements", "Production Team"],
             "ℹ️┃game-x-info": ["channel", "nobody"],
             "💬┃game-x-chat": ["channel", "everybody"],
             "💡┃game-x-planning": ["forum", "everybody"],
             "👷┃game-x-tasks": ["forum", "everybody"],
-            "🛎️┃game-x-prs": ["channel", "nobody"],
+            "🛎️┃game-x-github": ["channel", "nobody"],
             "🛎️┃game-x-assets": ["channel", "nobody"],
         }
 
