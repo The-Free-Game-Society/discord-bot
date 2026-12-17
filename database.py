@@ -231,6 +231,16 @@ class Database:
         return GameInfo(name=game_info["name"], idx=game_info["id"], owners=owners_list)
 
     @staticmethod
+    def get_game_info_from_category(category_id: int) -> GameInfo | None:
+        # get game id from category id then use that id to get game info via get_game_info()
+        game = Database.fetch_one_as_dict(
+            Database.GAMES_DB, "games", "category_id = ?", (category_id,)
+        )
+        if not game:
+            return None
+        return Database.get_game_info(game["id"])
+
+    @staticmethod
     def does_game_name_exist(name: str) -> bool:
         return (
             Database.fetch_one_as_dict(Database.GAMES_DB, "games", "name = ?", (name,))
