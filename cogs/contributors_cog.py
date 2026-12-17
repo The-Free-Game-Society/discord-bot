@@ -3,11 +3,8 @@ from discord.ext import commands
 from discord.ui import InputText, Modal
 
 import game_utils
-from database import Database
-from cogs.game_cog import Game
-
 import models
-
+from database import Database
 
 CONTRIBUTION_TYPES = [
     "Programmer",
@@ -143,7 +140,8 @@ class ContributorRegisterModal(Modal):
 
 
 class ContributionRoleSelect(discord.ui.Select):
-    def __init__(self, game_info: dict, contributor_id: int):
+    def __init__(self, game_info: models.GameInfo, contributor_id: int):
+
         self.game_info = game_info
         self.contributor_id = contributor_id
 
@@ -164,7 +162,7 @@ class ContributionRoleSelect(discord.ui.Select):
         Database.insert_into_db(
             Database.GAMES_DB,
             Database.GAME_CONTRIBUTORS_TABLE,
-            game_id=self.game_info["id"],
+            game_id=self.game_info.idx,
             contributor_id=self.contributor_id,
             role=chosen_role,
         )
@@ -180,7 +178,9 @@ class ContributionRoleSelect(discord.ui.Select):
 
 
 class ContributionRoleView(discord.ui.View):
-    def __init__(self, game_info: dict, contributor_id: int = -1, timeout=60):
+    def __init__(
+        self, game_info: models.GameInfo, contributor_id: int = -1, timeout=60
+    ):
         super().__init__(timeout=timeout)
         self.add_item(ContributionRoleSelect(game_info, contributor_id))
 
