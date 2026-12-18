@@ -13,6 +13,7 @@ INITIAL_EXTENSIONS = [
     "cogs.random_response_cog",
     "cogs.contributors_cog",
     "cogs.game_cog",
+    "cogs.tasks_cog",
 ]
 
 
