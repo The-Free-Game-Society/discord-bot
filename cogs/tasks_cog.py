@@ -139,8 +139,7 @@ class Tasks(commands.Cog):
         await assigned_tasks_message.edit(content=new_content)
 
         await ctx.respond(
-            f"✅ Task '{task_title}' assigned to you.",
-            ephemeral=True,
+            f"✅ Task '{task_title}' assigned to {ctx.author.mention} successfully."
         )
 
     @group.command(name="finish", description="Finish a task")
