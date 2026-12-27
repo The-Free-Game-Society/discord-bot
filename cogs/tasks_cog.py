@@ -79,7 +79,7 @@ class Tasks(commands.Cog):
         # edit the message to add the new task with a link to the thread
         new_content = (
             message.content
-            + f"\n- [{task_category}] {title} 👉 {new_task_thread.mention}"
+            + f"\n- [{task_category}] **{title}** 👉 {new_task_thread.mention}"
         )
         await message.edit(content=new_content)
 
@@ -134,7 +134,7 @@ class Tasks(commands.Cog):
 
         new_content = (
             assigned_tasks_message.content
-            + f"\n- [{task_category}] {task_title} ({ctx.author.mention}) 👉 {ctx.channel.mention}"
+            + f"\n- [{task_category}] **{task_title}** ({ctx.author.mention}) 👉 {ctx.channel.mention}"
         )
         await assigned_tasks_message.edit(content=new_content)
 
