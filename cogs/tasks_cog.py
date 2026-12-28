@@ -172,6 +172,38 @@ class Tasks(commands.Cog):
         await ctx.respond("✅ Task marked as finished and thread archived.")
         await ctx.channel.edit(archived=True)
 
+    @group.command(name="cleanup", description="Clean up the task list")
+    @commands.has_permissions(administrator=True)
+    async def clean_tasks(self, ctx: discord.ApplicationContext):
+        # ensure this command is used in a thread of the tasks forum
+        info_channel = self.find_info_channel(ctx)
+        if not info_channel:
+            await ctx.respond(
+                "⚠️ Info channel not found.",
+                ephemeral=True,
+            )
+            return
+
+        # Make sure bot can send messages in the info channel
+        if not info_channel.permissions_for(ctx.guild.me).send_messages:
+            await ctx.respond(
+                "⚠️ Bot does not have permission to send messages in the info channel.",
+                ephemeral=True,
+            )
+            return
+
+        ## Clean up the open task message by removing any "**" substrings from the message (replace("**", ""))
+        open_tasks_message = await self.get_open_tasks_message(ctx)
+        if open_tasks_message:
+            new_content = open_tasks_message.content.replace("**", "")
+            await open_tasks_message.edit(content=new_content)
+
+        # respond with a success message
+        await ctx.respond(
+            "✅ Task list cleaned up successfully.",
+            ephemeral=True,
+        )
+
     async def get_open_tasks_message(
         self, ctx: discord.ApplicationContext
     ) -> discord.Message:
